@@ -1,0 +1,61 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: novel-reader-postgres
+    restart: always
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - ./data/postgres:/var/lib/postgresql/data
+    networks:
+      - novel-reader-internal
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    labels:
+      createdBy: Apps
+
+  api:
+    image: novel-reader-sync:2026.08.19
+    build:
+      context: ./source
+      dockerfile: deploy/sync-server/Dockerfile
+    container_name: novel-reader-sync
+    restart: always
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      # 仅在容器内部监听非默认端口，宿主机不发布任何 API 端口。
+      SYNC_ADDRESS: :18473
+      SYNC_DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}?sslmode=disable
+      SYNC_BOOK_STORAGE_PATH: /data/books
+      SYNC_MAX_UPLOAD_MB: ${SYNC_MAX_UPLOAD_MB}
+      SYNC_ALLOW_REGISTRATION: ${SYNC_ALLOW_REGISTRATION}
+      SYNC_ALLOWED_ORIGINS: ${SYNC_ALLOWED_ORIGINS}
+    volumes:
+      - ./data/books:/data/books
+    networks:
+      novel-reader-internal:
+      # OpenResty 使用 host 网络，固定 bridge 地址可避免容器重建后反代目标漂移。
+      1panel-network:
+        ipv4_address: 172.18.255.10
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:18473/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    labels:
+      createdBy: Apps
+
+networks:
+  # 数据库通信使用独立网络；API 同时加入 1Panel 网络，但不向宿主机发布端口。
+  novel-reader-internal:
+    name: novel-reader-internal
+    internal: true
+  1panel-network:
+    external: true

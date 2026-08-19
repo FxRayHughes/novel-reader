@@ -1,0 +1,43 @@
+import type { Locale } from '../types';
+
+// English (US) — shared / framework-level keys only.
+// Page-level copy lives in each page's own lang/ directory.
+export const enUS: Locale = {
+  code: 'en-US',
+  englishName: 'English (US)',
+  nativeName: 'English',
+  messages: {
+    app: {
+      title: 'Inkread',
+    },
+    sidebar: {
+      brand: 'F',
+      navAriaLabel: 'Primary navigation',
+    },
+    titleBar: {
+      controls: {
+        minimise: 'Minimise',
+        maximise: 'Maximise / Restore',
+        close: 'Close',
+      },
+    },
+    route: {
+      home: 'Home',
+      xProDemo: 'X-Pro Components',
+      settings: 'Settings',
+    },
+    common: {
+      save: 'Save',
+      cancel: 'Cancel',
+      close: 'Close',
+      remove: 'Remove',
+      reset: 'Reset',
+      yes: 'Yes',
+      no: 'No',
+      loading: 'Loading…',
+      error: 'Error',
+      followSystem: 'Follow system',
+      auto: 'Auto',
+    },
+  },
+};

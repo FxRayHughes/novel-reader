@@ -1,0 +1,66 @@
+import type { Messages } from '@/i18n';
+
+export const homePageZhCN: Messages = {
+  home: {
+    eyebrow: '本地书架',
+    hero: '我的书架',
+    subtitle: '已保存 {{count}} 本小说；默认仅保存在本机，连接私人服务后可跨设备同步。',
+    import: '导入 TXT',
+    refresh: '刷新书架',
+    tabs: { label: '首页内容', library: '个人书架', catalog: '书集' },
+    error: '书架操作失败：{{message}}',
+    unknownAuthor: '未知作者',
+    missing: '文件丢失',
+    notRead: '尚未阅读',
+    lastRead: '上次阅读 {{date}}',
+    syncStatus: {
+      local: '仅本地',
+      pending: '待同步',
+      synced: '已同步',
+      error: '同步失败',
+    },
+    visibility: {
+      public: '公开', private: '私有', makePublic: '设为公开', makePrivate: '设为私有',
+    },
+    catalog: {
+      hint: '直接浏览网站书目，也可查看用户上传到同步服务的公开书籍。', refresh: '刷新书集',
+      searchLabel: '搜索书名或作者', searchPlaceholder: '输入关键词后搜索网页书源', search: '搜索', clear: '清空筛选',
+      category: '分类', allCategories: '全部分类', remote: '点击后下载并解析',
+      count: '第 {{page}} 页 · 当前 {{count}} 本',
+      page: '第 {{page}} 页', previousPage: '上一页', nextPage: '下一页',
+      offlineBrowse: '当前可正常浏览和查询网站书目；加入个人书架前需要先连接同步服务。',
+      disconnectedTitle: '连接服务后浏览书集', disconnectedDescription: '书集来自你的私人同步服务，纯本地模式仍可正常使用个人书架。', connect: '配置同步服务',
+      emptyTitle: '书集暂时为空', emptyDescription: '同步一本公开书籍后，它会出现在这里。',
+      error: '加载书集失败：{{message}}', mine: '我上传的', uploader: '上传者：{{name}}',
+      meta: '{{chapters}} 章 · {{size}}', add: '加入个人书架', adding: '正在下载并解析…', added: '已在个人书架',
+    },
+    openBook: '打开《{{title}}》',
+    remove: '移出书架',
+    removeBook: '将《{{title}}》移出书架',
+    empty: {
+      title: '书架还是空的',
+      description: '导入一个或多个 TXT 小说。只有你主动连接私人同步服务后，文件才会上传。',
+      action: '选择 TXT 小说',
+    },
+    importDialog: {
+      title: '导入 TXT 小说',
+      message: '可以一次选择多个文件；支持 UTF-8、UTF-16 和 GB18030。',
+      button: '加入书架',
+      fileType: 'TXT 文本',
+    },
+    removeDialog: {
+      title: '移出书架',
+      message: '确定将《{{title}}》移出书架吗？磁盘上的 TXT 文件不会被删除。',
+      confirm: '移出书架',
+    },
+    sync: {
+      action: '同步', title: '跨设备同步', serverUrl: '服务地址', userKey: '永久用户密钥',
+      displayName: '显示名称', connect: '使用密钥连接', inspect: '检查服务端', apply: '申请密钥', logout: '断开此设备',
+      multiDeviceHint: '同一密钥可在多个设备使用，它们共享书架、进度、书签、配置和同步版本。',
+      auto: '定期自动同步', autoHint: '由 Go 后台运行，关闭弹窗或切换页面后仍然有效。',
+      interval: '同步间隔', minutes: '{{count}} 分钟', uploadLocal: '上传本地并同步', incremental: '立即增量同步',
+      neverSynced: '尚未同步', lastSuccess: '上次成功：{{date}}',
+      result: '完成：上传 {{uploaded}} 本，下载 {{downloaded}} 本，推送 {{pushed}} 条，拉取 {{pulled}} 条。',
+    },
+  },
+};

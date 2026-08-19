@@ -1,0 +1,66 @@
+import type { Messages } from '@/i18n';
+
+export const homePageEnUS: Messages = {
+  home: {
+    eyebrow: 'Local library',
+    hero: 'My library',
+    subtitle: '{{count}} novels saved. They stay local unless you connect your private sync server.',
+    import: 'Import TXT',
+    refresh: 'Refresh library',
+    tabs: { label: 'Home content', library: 'My library', catalog: 'Collection' },
+    error: 'Library operation failed: {{message}}',
+    unknownAuthor: 'Unknown author',
+    missing: 'File missing',
+    notRead: 'Not read yet',
+    lastRead: 'Last read {{date}}',
+    syncStatus: {
+      local: 'Local only',
+      pending: 'Pending sync',
+      synced: 'Synced',
+      error: 'Sync failed',
+    },
+    visibility: {
+      public: 'Public', private: 'Private', makePublic: 'Make public', makePrivate: 'Make private',
+    },
+    catalog: {
+      hint: 'Browse the website catalog directly and public books from the sync server.', refresh: 'Refresh collection',
+      searchLabel: 'Title or author', searchPlaceholder: 'Search the web source', search: 'Search', clear: 'Clear filters',
+      category: 'Category', allCategories: 'All categories', remote: 'Downloaded and parsed on demand',
+      count: 'Page {{page}} · {{count}} books',
+      page: 'Page {{page}}', previousPage: 'Previous', nextPage: 'Next',
+      offlineBrowse: 'You can browse and search the website catalog now. Connect the sync server before adding a book.',
+      disconnectedTitle: 'Connect to browse the collection', disconnectedDescription: 'The collection comes from your private sync server. Your personal library still works offline.', connect: 'Configure sync server',
+      emptyTitle: 'The collection is empty', emptyDescription: 'A public book appears here after it is synced.',
+      error: 'Unable to load collection: {{message}}', mine: 'Uploaded by me', uploader: 'Uploaded by {{name}}',
+      meta: '{{chapters}} chapters · {{size}}', add: 'Add to my library', adding: 'Downloading and parsing…', added: 'Already in library',
+    },
+    openBook: 'Open {{title}}',
+    remove: 'Remove from library',
+    removeBook: 'Remove {{title}} from library',
+    empty: {
+      title: 'Your library is empty',
+      description: 'Import one or more TXT novels. Files are uploaded only after you connect a private sync server.',
+      action: 'Choose TXT novels',
+    },
+    importDialog: {
+      title: 'Import TXT novels',
+      message: 'You can select multiple files. UTF-8, UTF-16 and GB18030 are supported.',
+      button: 'Add to library',
+      fileType: 'TXT text',
+    },
+    removeDialog: {
+      title: 'Remove from library',
+      message: 'Remove {{title}} from the library? The TXT file on disk will not be deleted.',
+      confirm: 'Remove',
+    },
+    sync: {
+      action: 'Sync', title: 'Cross-device sync', serverUrl: 'Server URL', userKey: 'Permanent user key',
+      displayName: 'Display name', connect: 'Connect with key', inspect: 'Check server', apply: 'Request key', logout: 'Disconnect this device',
+      multiDeviceHint: 'One key may connect multiple devices sharing the same library, progress, bookmarks, settings and revision.',
+      auto: 'Automatic sync', autoHint: 'Runs in Go and continues after this dialog is closed.',
+      interval: 'Sync interval', minutes: '{{count}} minutes', uploadLocal: 'Upload local and sync', incremental: 'Sync changes now',
+      neverSynced: 'Not synced yet', lastSuccess: 'Last success: {{date}}',
+      result: 'Done: {{uploaded}} uploaded, {{downloaded}} downloaded, {{pushed}} pushed, {{pulled}} pulled.',
+    },
+  },
+};

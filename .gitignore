@@ -1,0 +1,43 @@
+.task
+bin
+frontend/dist
+frontend/node_modules
+frontend/bindings
+build/linux/appimage/build
+build/windows/nsis/MicrosoftEdgeWebview2Setup.exe
+/.claude/skills/wails-skill-update/
+/.claude/index.json
+/.claude/settings.json
+/.claude/settings.local.json
+/.idea/
+.ace-tool/
+.claude/
+CLAUDE.md
+**/CLAUDE.md
+
+# Go 编译产物（开发时偶尔会在仓库根目录生成）
+/foundation.exe
+/foundation
+/*.exe
+
+# 日志
+*.log
+
+# 本地配置、部署密码和密钥材料
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+
+# 本地同步服务数据
+deploy/1panel/data/
+deploy/sync-server/data/
+
+# OS 元数据
+.DS_Store
+Thumbs.db
